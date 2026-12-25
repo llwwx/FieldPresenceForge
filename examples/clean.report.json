@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "outputs": 1,
+    "required_patterns": 2,
+    "violations": 0
+  },
+  "details": {
+    "required_paths": [
+      "/items",
+      "/items/*/name"
+    ],
+    "outputs": [
+      {
+        "id": "a",
+        "errors": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "outputs": 1,
+    "required_patterns": 2,
+    "violations": 2
+  },
+  "details": {
+    "required_paths": [
+      "/items",
+      "/items/*/name"
+    ],
+    "outputs": [
+      {
+        "id": "a",
+        "errors": [
+          {
+            "path": "/items/0/name",
+            "reason": "missing"
+          },
+          {
+            "path": "/items/1/name",
+            "reason": "type",
+            "expected": "string"
+          }
+        ]
+      }
+    ]
+  }
+}
