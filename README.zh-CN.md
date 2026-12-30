@@ -58,7 +58,7 @@ fieldpresenceforge examples/flagged.json
 
 ## 工作原理
 
-schema 按 type、properties、required 和 items 描述结构。outputs 每项含 id 与 value。按 JSON Pointer 定位错误，嵌套不超过 40 层。
+先列出模式中的必需路径，数组元素位置用 `*` 表示。按输出分别报告字段缺失、类型错误或约束不满足的情况。错误路径采用 JSON Pointer 转义及具体数组下标。
 
 ## 集成示例
 
@@ -100,7 +100,7 @@ fieldpresenceforge examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`schema` 的每个节点都要显式指定 `type`，可选 `object`、`array`、`string`、`number`、`integer`、`boolean` 或 `null`。对象的 `required` 只能列出 `properties` 中已声明且不重复的字段名。数组需提供 `items`。从根节点算起最多向下嵌套 40 层。非空列表 `outputs` 中每项含唯一非空字符串 `id` 和 JSON 值 `value`。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -135,7 +135,7 @@ fieldpresenceforge [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-这里只支持明示的模式子集。
+没有小数部分的有限数值（包括 `1.0`）满足 `integer`，布尔值不满足。`additionalProperties` 仅支持布尔值。未支持的关键字会被拒绝。若需引用、组合、模式匹配或条件规则，请用完整校验器。
 
 ## 开发验证
 

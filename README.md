@@ -58,7 +58,7 @@ fieldpresenceforge examples/flagged.json
 
 ## How it works
 
-Traverse a curated JSON Schema subset (object required/properties, array items, primitive types). Report required-path inventory and precise JSON Pointer witnesses for absent fields and wrong types, including array indices.
+Inventory the required paths in the schema, using `*` for array items. Each output gets its own errors for missing fields, wrong types or failed constraints. Error paths use JSON Pointer escaping and concrete array indices.
 
 ## Integration
 
@@ -100,7 +100,7 @@ fieldpresenceforge examples/clean.json --json > report.json
 
 ## Input and output
 
-schema: explicit type object/array/string/number/integer/boolean/null with properties, required, items as applicable; outputs [{id,value}]; unsupported schema keywords rejected, nesting <=40.
+Each `schema` node needs an explicit `type` of `object`, `array`, `string`, `number`, `integer`, `boolean` or `null`. Objects may list unique `required` names declared in `properties`. Arrays need `items`. Schema depth is limited to 40 below the root. The nonempty `outputs` list pairs unique nonempty string `id` values with a JSON `value`.
 
 The table describes [clean.json](examples/clean.json) and [flagged.json](examples/flagged.json). Counts in parentheses give collection sizes. A dash marks an omitted field.
 
@@ -135,7 +135,7 @@ Use `--json` for structured output, `--version` for the installed version and `-
 
 ## Scope and limits
 
-Subset only: no refs, composition, patterns, extraProperties constraints or conditional validation. JSON Schema integer accepts numerically integral finite numbers. Use a full validator for production schema semantics.
+Finite numbers with no fractional part, including `1.0`, satisfy `integer`. Booleans do not. Only boolean `additionalProperties` is supported. Unsupported keywords are rejected. Use a full validator for references, composition, patterns or conditional rules.
 
 ## Development
 
