@@ -1,0 +1,46 @@
+{
+  "schema": {
+    "type": "object",
+    "required": [
+      "items"
+    ],
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "minItems": 1
+      }
+    }
+  },
+  "outputs": [
+    {
+      "id": "empty",
+      "value": {
+        "items": []
+      }
+    },
+    {
+      "id": "typo",
+      "value": {
+        "items": [
+          {
+            "name": "",
+            "note/id": 3
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -12,6 +12,24 @@
 
 </div>
 
+## One minute · A required array can still be empty
+
+The response `{"items":[]}` contains every required top-level field. Set `"minItems":1` on `items` and `"minLength":1` on each name to require useful content.
+
+Run from the checkout with Python 3.11+. No install needed.
+
+```bash
+python fieldpresenceforge.py examples/nonempty_fields.json --json
+```
+
+[Input](examples/nonempty_fields.json) · [Full report](examples/nonempty_fields.report.json) · Exit `1` · `details.outputs[0].errors`
+
+```json
+[{"path": "/items", "reason": "minItems", "limit": 1, "actual": 0}]
+```
+
+Array `minItems` and `maxItems` count entries. String `minLength` and `maxLength` count Unicode code points, including whitespace. Bounds are inclusive nonnegative integers. Set `additionalProperties:false` on an object to flag undeclared keys. Additional properties are allowed by default. Only boolean forms are supported. Paths refer to the original data, with escaped field names.
+
 ## Why FieldPresenceForge?
 
 - A nested item lacks a name.

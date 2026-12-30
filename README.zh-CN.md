@@ -12,6 +12,24 @@
 
 </div>
 
+## 一分钟上手 · 必填数组仍可能为空
+
+响应 `{"items":[]}` 提供了所有顶层必填字段。为 `items` 设置 `"minItems":1`，为每个名称设置 `"minLength":1`，即可发现空数组和空字符串。
+
+在仓库根目录使用 Python 3.11+，无需安装。
+
+```bash
+python fieldpresenceforge.py examples/nonempty_fields.json --json
+```
+
+[完整输入](examples/nonempty_fields.json) · [完整报告](examples/nonempty_fields.report.json) · 退出码 `1` · `details.outputs[0].errors`
+
+```json
+[{"path": "/items", "reason": "minItems", "limit": 1, "actual": 0}]
+```
+
+数组的 `minItems` 和 `maxItems` 按元素计数。字符串的 `minLength` 和 `maxLength` 按 Unicode 码点计数，空白也计入。上下限均为非负整数，包含边界。对象设置 `additionalProperties:false` 后会标出未声明的键。默认允许额外字段，仅支持布尔形式。错误路径对应原始数据，字段名按指针规则转义。
+
 ## 为什么用 FieldPresenceForge
 
 - 嵌套项缺少名称。

@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Inventory missing required fields across nested structured responses."""
 
 from __future__ import annotations
 
@@ -51,6 +51,29 @@ PROJECT = "FieldPresenceForge"
 TAGLINE = "Inventory missing required fields across nested structured responses."
 
 
+_LENGTH_KEYS = {"array": ("minItems", "maxItems"), "string": ("minLength", "maxLength")}
+
+
+def _length_contract(spec, kind):
+    lower, upper = _LENGTH_KEYS[kind]
+    for name in (lower, upper):
+        if name in spec and (type(spec[name]) is not int or spec[name] < 0):
+            raise ValueError(f"{name} must be a nonnegative integer")
+    if upper in spec and spec.get(lower, 0) > spec[upper]:
+        raise ValueError(f"{lower} exceeds {upper}")
+    return {lower, upper}
+
+
+def _length_errors(spec, value, path):
+    low, high = _LENGTH_KEYS[spec["type"]]
+    for key, invalid in (
+        (low, len(value) < spec.get(low, 0)),
+        (high, len(value) > spec.get(high, len(value))),
+    ):
+        if invalid:
+            yield {"path": path, "reason": key, "limit": spec[key], "actual": len(value)}
+
+
 def analyze(data, base_dir):
     kinds = ("object", "array", "string", "number", "integer", "boolean", "null")
 
@@ -65,7 +88,11 @@ def analyze(data, base_dir):
         kind = s["type"]
         allowed = {"type"}
         if kind == "object":
-            allowed |= {"properties", "required"}
+            allowed |= {"properties", "required", "additionalProperties"}
+            if not isinstance(s.get("additionalProperties", True), bool):
+                raise ValueError("only boolean additionalProperties is supported")
+        if kind in _LENGTH_KEYS:
+            allowed.update(_length_contract(s, kind))
         if kind == "array":
             allowed.add("items")
         if s.keys() - allowed:
@@ -106,7 +133,12 @@ def analyze(data, base_dir):
         if not valid(v, k):
             errors.append({"path": path, "reason": "type", "expected": k})
             return
+        if k in _LENGTH_KEYS:
+            errors.extend(_length_errors(s, v, path))
         if k == "object":
+            if not s.get("additionalProperties", True):
+                for field in sorted(v.keys() - s.get("properties", {}).keys()):
+                    errors.append({"path": pointer(path, field), "reason": "unexpected"})
             for field in sorted(s.get("required", [])):
                 if field not in v:
                     errors.append({"path": pointer(path, field), "reason": "missing"})
@@ -156,7 +188,7 @@ def main(argv=None):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, OverflowError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:
