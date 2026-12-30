@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="FieldPresenceForge · 嵌套结构化输出必填路径及具体 JSON Pointer 缺失定位" width="100%">
+<img src="assets/banner.zh-CN.svg" alt="FieldPresenceForge · 两条响应中的三处错误与相应 JSON Pointer 位置" width="100%">
 
-**嵌套结构化输出必填路径及具体 JSON Pointer 缺失定位**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
+**用 JSON Pointer 定位嵌套响应中的缺失键、空数组、空字符串和意外字段。**
 
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/FieldPresenceForge/actions/workflows/ci.yml)
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+字段存在时，值仍可能为空。可要求数组至少包含一项、限制名称长度，并在禁止额外字段的对象内找出错拼的键。
 
 ## 一分钟上手 · 必填数组仍可能为空
 
@@ -30,13 +30,17 @@ python fieldpresenceforge.py examples/nonempty_fields.json --json
 
 数组的 `minItems` 和 `maxItems` 按元素计数。字符串的 `minLength` 和 `maxLength` 按 Unicode 码点计数，空白也计入。上下限均为非负整数，包含边界。对象设置 `additionalProperties:false` 后会标出未声明的键。默认允许额外字段，仅支持布尔形式。错误路径对应原始数据，字段名按指针规则转义。
 
+<img src="assets/demo.zh-CN.svg" alt="nonempty_fields.json 的终端结果及退出码 1" width="100%">
+
 ## 为什么用 FieldPresenceForge
 
 - 嵌套项缺少名称。
 - 必填字符串变成空值。
 - 数组元素类型与约定不符。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · violations" width="100%">
+<img src="assets/concept.zh-CN.svg" alt="两条响应中的三处错误与相应 JSON Pointer 位置" width="100%">
+
+`note/id` 中的斜杠属于**同一个键名**。报告将它编码为 `note~1id`，因此指针仍会指向数组第 0 项中的意外字段。
 
 ## 快速开始
 
@@ -53,8 +57,6 @@ fieldpresenceforge examples/clean.json --json
 ```bash
 fieldpresenceforge examples/flagged.json
 ```
-
-<img src="assets/demo.zh-CN.svg" alt="FieldPresenceForge 两组示例的终端输出及退出码 0 和 1" width="100%">
 
 ## 工作原理
 
@@ -138,6 +140,8 @@ fieldpresenceforge [-h] [--version] [--json] input
 没有小数部分的有限数值（包括 `1.0`）满足 `integer`，布尔值不满足。`additionalProperties` 仅支持布尔值。未支持的关键字会被拒绝。若需引用、组合、模式匹配或条件规则，请用完整校验器。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 

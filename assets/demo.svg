@@ -1,30 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="364" viewBox="0 0 960 364" role="img" xml:lang="en">
-<title>FieldPresenceForge CLI output</title>
-<rect x="0" y="0" width="960" height="364" fill="#0a1426" rx="18" stroke="none"/>
-<text x="29" y="40" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="start">FieldPresenceForge</text>
-<text x="928" y="39" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">Command line  /  sample runs</text>
-<g xml:space="preserve">
-<rect x="22" y="61" width="451" height="279" fill="#101e32" rx="13" stroke="#304363"/>
-<circle cx="42" cy="85" r="5" fill="#6de6c4"/>
-<text x="57" y="91" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="650" fill="#6de6c4" text-anchor="start">Policy passed</text>
-<text x="449" y="91" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="500" fill="#b7c8df" text-anchor="end">exit 0</text>
-<rect x="22" y="107" width="451" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="37" y="136" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="550" fill="#ffb889" text-anchor="start">$ fieldpresenceforge examples/clean.json</text>
-<text x="37" y="161" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#6de6c4" text-anchor="start">FieldPresenceForge  |  PASS</text>
-<text x="37" y="185" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  outputs                    1</text>
-<text x="37" y="209" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  required_patterns          2</text>
-<text x="37" y="233" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  violations                 0</text>
-<text x="37" y="257" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#b7c8df" text-anchor="start">  use --json for diagnostic details</text>
-<rect x="487" y="61" width="451" height="279" fill="#101e32" rx="13" stroke="#304363"/>
-<circle cx="507" cy="85" r="5" fill="#ffbd7d"/>
-<text x="522" y="91" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="650" fill="#ffbd7d" text-anchor="start">Review required</text>
-<text x="914" y="91" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="500" fill="#b7c8df" text-anchor="end">exit 1</text>
-<rect x="487" y="107" width="451" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="502" y="136" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="550" fill="#ffb889" text-anchor="start">$ fieldpresenceforge examples/flagged.json</text>
-<text x="502" y="161" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#ffbd7d" text-anchor="start">FieldPresenceForge  |  REVIEW</text>
-<text x="502" y="185" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  outputs                    1</text>
-<text x="502" y="209" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  required_patterns          2</text>
-<text x="502" y="233" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  violations                 2</text>
-<text x="502" y="257" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#b7c8df" text-anchor="start">  use --json for diagnostic details</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="364" viewBox="0 0 960 364" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title id="title">FieldPresenceForge · nonempty_fields.json</title>
+<desc id="desc">FieldPresenceForge  |  REVIEW
+  outputs                    2
+  required_patterns          2
+  violations                 3
+  use --json for diagnostic details
+</desc>
+<rect x="0" y="0" width="960" height="364" rx="0" fill="#15262a"/>
+<path d="M66 0L66 364" fill="none" stroke="#f0e08d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.25"/>
+<text x="43" y="53" font-size="15" fill="#f3fff9" font-weight="500" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">01</text>
+<text x="43" y="95" font-size="15" fill="#f3fff9" font-weight="500" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">02</text>
+<text x="43" y="137" font-size="15" fill="#f3fff9" font-weight="500" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">03</text>
+<text x="43" y="179" font-size="15" fill="#f3fff9" font-weight="500" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">04</text>
+<text x="43" y="221" font-size="15" fill="#f3fff9" font-weight="500" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">05</text>
+<text x="43" y="263" font-size="15" fill="#f3fff9" font-weight="500" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">06</text>
+<text x="91" y="53" font-size="20" fill="#f3fff9" font-weight="500" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">$ python fieldpresenceforge.py examples/nonempty_fields.json</text>
+<text x="923" y="53" font-size="17" fill="#feaea8" font-weight="700" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace" letter-spacing="1.3">EXIT 1</text>
+<g xml:space="preserve" style="white-space:pre">
+<text style="white-space:pre" x="91" y="95" font-size="17" fill="#feaea8" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">FieldPresenceForge  |  REVIEW</text>
+<text style="white-space:pre" x="91" y="137" font-size="17" fill="#f3fff9" font-weight="500" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">  outputs                    2</text>
+<text style="white-space:pre" x="91" y="179" font-size="17" fill="#f3fff9" font-weight="500" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">  required_patterns          2</text>
+<text style="white-space:pre" x="91" y="221" font-size="17" fill="#f3fff9" font-weight="500" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">  violations                 3</text>
+<text style="white-space:pre" x="91" y="263" font-size="17" fill="#f3fff9" font-weight="500" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">  use --json for diagnostic details</text>
+</g>
+<g transform="translate(588 91) rotate(0) scale(1)">
+<text x="0" y="16" font-size="15" fill="#f0e08d" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace" letter-spacing="1.4">KEY ESCAPING</text>
+<text x="0" y="76" font-size="30" fill="#f3fff9" font-weight="600" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">note/id</text>
+<path d="M16 101v26h41m-8 -7l8 7l-8 7" fill="none" stroke="#feaea8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="0" y="181" font-size="31" fill="#feaea8" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">note~1id</text>
+<path d="M68 194L103 194" fill="none" stroke="#feaea8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
 </svg>

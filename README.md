@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="FieldPresenceForge · Inventory missing required fields across nested structured responses." width="100%">
+<img src="assets/banner.svg" alt="FieldPresenceForge · Three errors across two responses with JSON Pointer locations" width="100%">
 
-**Inventory missing required fields across nested structured responses.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
+**Find missing keys, empty arrays, empty strings and unexpected fields in nested JSON outputs using precise JSON Pointers.**
 
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/FieldPresenceForge/actions/workflows/ci.yml)
 
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+A key can exist while its value carries no content. Require an item, check its name length and reject misspelled keys where the schema closes the object.
 
 ## One minute · A required array can still be empty
 
@@ -30,13 +30,17 @@ python fieldpresenceforge.py examples/nonempty_fields.json --json
 
 Array `minItems` and `maxItems` count entries. String `minLength` and `maxLength` count Unicode code points, including whitespace. Bounds are inclusive nonnegative integers. Set `additionalProperties:false` on an object to flag undeclared keys. Additional properties are allowed by default. Only boolean forms are supported. Paths refer to the original data, with escaped field names.
 
+<img src="assets/demo.svg" alt="nonempty_fields.json · FieldPresenceForge terminal output and exit 1" width="100%">
+
 ## Why FieldPresenceForge?
 
 - A nested item lacks a name.
 - Null replaces a required string.
 - A list element violates its declared type.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · violations" width="100%">
+<img src="assets/concept.svg" alt="Three errors across two responses with JSON Pointer locations" width="100%">
+
+The slash in `note/id` is part of a **single key**. The report encodes it as `note~1id` so the pointer still identifies the unexpected property inside item zero.
 
 ## Quick start
 
@@ -53,8 +57,6 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 ```bash
 fieldpresenceforge examples/flagged.json
 ```
-
-<img src="assets/demo.svg" alt="FieldPresenceForge terminal output for both fixtures, exit codes 0 and 1" width="100%">
 
 ## How it works
 
@@ -138,6 +140,8 @@ Use `--json` for structured output, `--version` for the installed version and `-
 Finite numbers with no fractional part, including `1.0`, satisfy `integer`. Booleans do not. Only boolean `additionalProperties` is supported. Unsupported keywords are rejected. Use a full validator for references, composition, patterns or conditional rules.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 
